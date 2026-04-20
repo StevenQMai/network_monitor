@@ -290,9 +290,10 @@ def capture_packets(config: CaptureConfig) -> Tuple[pd.DataFrame, float, float]:
 
 
 def _default_output_dir() -> Path:
-    """Return the default output directory under the user's Downloads folder."""
+    """Return a timestamped session directory under ~/Downloads/network_traffic_monitor."""
 
-    return Path.home() / "Downloads" / "network_traffic_monitor"
+    session_name = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    return Path.home() / "Downloads" / "network_traffic_monitor" / session_name
 
 
 def _ensure_output_dir(output_dir: Path) -> None:
